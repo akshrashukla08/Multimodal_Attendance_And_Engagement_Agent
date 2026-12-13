@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimodal Attendance & Engagement Agent - Live Interactive Preview</title>
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/print.css" media="print">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <span class="brand-text">EduMultimodal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="javascript:void(0)" class="nav-item active" onclick="switchTab('dashboard', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('students', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <span>Students</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('live', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>Live Classroom</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('attendance', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>Attendance Review</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('engagement', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          <span>Engagement Signals</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('recommendations', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          <span>AI Recommendations</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab('reports', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar">SM</div>
+          <div class="user-details">
+            <div class="user-name">Dr. Sarah Mitchell</div>
+            <div class="user-role">Course Instructor</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title-badge" id="topbar-title">Dashboard Overview</div>
+        </div>
+        <div class="topbar-right">
+          <div class="system-status-indicator">
+            <span class="status-dot pulse"></span>
+            <span>Multimodal Core Active</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- TAB 1: DASHBOARD -->
+        <div id="tab-dashboard" class="tab-content active">
+          <div class="grid-cols-4">
+            <div class="card kpi-card">
+              <div>
+                <div class="kpi-title">Total Enrolled Students</div>
+                <div class="kpi-value">20</div>
+                <div class="kpi-subtext">CS402 & CS301 Sections</div>
+              </div>
+              <div class="kpi-icon blue">👥</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>
+                <div class="kpi-title">Attendance Rate</div>
+                <div class="kpi-value">90.9%</div>
+                <div class="kpi-subtext">18 Present • 1 Late • 1 Absent</div>
+              </div>
+              <div class="kpi-icon green">✅</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>
+                <div class="kpi-title">Average Engagement</div>
+                <div class="kpi-value">81.4 / 100</div>
+                <div class="kpi-subtext">Multimodal composite score</div>
+              </div>
+              <div class="kpi-icon indigo">📈</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>
+                <div class="kpi-title">Active Live Sessions</div>
+                <div class="kpi-value">1 Active</div>
+                <div class="kpi-subtext">Lab 08 in progress</div>
+              </div>
+              <div class="kpi-icon amber">🔴</div>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            <strong>Pedagogical AI Safeguard:</strong> Visual signals (movement/head pose proxy) and acoustic sound levels reflect classroom interaction dynamics. They are non-punitive instructional aids and do not measure student internal emotions or comprehension.
+          </div>
+
+          <div class="grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Attendance Trends Across Sessions</h3>
+                <span class="badge badge-verified">Deduplicated</span>
+              </div>
+              <div style="height: 260px;">
+                <canvas id="dashAttChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Multimodal Engagement Timeline</h3>
+                <span class="badge badge-ai">Visual & Audio Signals</span>
+              </div>
+              <div style="height: 260px;">
+                <canvas id="dashEngChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: STUDENTS -->
+        <div id="tab-students" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Student Directory & Roster</h3>
+              <span class="badge badge-present">20 Active Students</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Course Section</th>
+                    <th>Email Address</th>
+                    <th>Roll No</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>CS-2026-001</strong></td><td>Alice Johnson</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>alice.j@academy.edu</td><td>101</td><td><span class="badge badge-present">Active</span></td></tr>
+                  <tr><td><strong>CS-2026-002</strong></td><td>Benjamin Vance</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>ben.vance@academy.edu</td><td>102</td><td><span class="badge badge-present">Active</span></td></tr>
+                  <tr><td><strong>CS-2026-003</strong></td><td>Chloe Zhang</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>chloe.z@academy.edu</td><td>103</td><td><span class="badge badge-present">Active</span></td></tr>
+                  <tr><td><strong>CS-2026-004</strong></td><td>David Kim</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>david.kim@academy.edu</td><td>104</td><td><span class="badge badge-present">Active</span></td></tr>
+                  <tr><td><strong>CS-2026-005</strong></td><td>Emma Patel</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>emma.p@academy.edu</td><td>105</td><td><span class="badge badge-present">Active</span></td></tr>
+                  <tr><td><strong>CS-2026-006</strong></td><td>Felix Garcia</td><td><span class="badge badge-pending">CS402 - Section A</span></td><td>felix.g@academy.edu</td><td>106</td><td><span class="badge badge-present">Active</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LIVE CLASSROOM -->
+        <div id="tab-live" class="tab-content">
+          <div class="grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Classroom Video Stream Monitor</h3>
+                <span class="badge badge-present" id="sim-status-pill">Simulator Running</span>
+              </div>
+              <div style="position: relative; width: 100%; aspect-ratio: 16/9; background: #0f172a; border-radius: var(--radius-md); overflow: hidden;">
+                <canvas id="preview-canvas" style="width: 100%; height: 100%;"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Live Multimodal Indicators</h3>
+                <span class="badge badge-ai" id="prev-interval">Interval #14</span>
+              </div>
+
+              <div style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                  <span>Participants Detected in View</span>
+                  <strong id="prev-faces">4 Active</strong>
+                </div>
+                <div style="background: var(--gray-100); height: 10px; border-radius: 9999px;">
+                  <div id="prev-bar-faces" style="width: 80%; height: 100%; background: var(--primary-600); transition: width 0.4s;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                  <span>Visual Movement Proxy (Centroid Drift)</span>
+                  <strong id="prev-mov">68 / 100</strong>
+                </div>
+                <div style="background: var(--gray-100); height: 10px; border-radius: 9999px;">
+                  <div id="prev-bar-mov" style="width: 68%; height: 100%; background: var(--accent-indigo); transition: width 0.4s;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                  <span>Acoustic Level (RMS dBFS)</span>
+                  <strong id="prev-db">-24 dBFS</strong>
+                </div>
+                <div style="background: var(--gray-100); height: 10px; border-radius: 9999px;">
+                  <div id="prev-bar-db" style="width: 70%; height: 100%; background: var(--accent-emerald); transition: width 0.3s;"></div>
+                </div>
+              </div>
+
+              <div style="background: var(--primary-50); border: 1px solid var(--primary-200); border-radius: var(--radius-md); padding: 1rem; margin-top: 1rem;">
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--primary-800); text-transform: uppercase;">Composite Engagement Score</div>
+                <div style="font-size: 1.85rem; font-weight: 700; color: var(--primary-900);" id="prev-comp">82 / 100</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ATTENDANCE -->
+        <div id="tab-attendance" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Lecture 14: Automated Attendance & Tracking Records</h3>
+              <span class="badge badge-verified">Deduplicated Centroid Tracks</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Participant / Student</th>
+                    <th>Student ID</th>
+                    <th>Presence Duration</th>
+                    <th>Confidence</th>
+                    <th>Status</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Alice Johnson</strong></td><td>CS-2026-001</td><td>3268s (54.5m)</td><td>94%</td><td><span class="badge badge-present">Present</span></td><td><span class="badge badge-verified">Verified</span></td></tr>
+                  <tr><td><strong>Benjamin Vance</strong></td><td>CS-2026-002</td><td>3210s (53.5m)</td><td>91%</td><td><span class="badge badge-present">Present</span></td><td><span class="badge badge-verified">Verified</span></td></tr>
+                  <tr><td><strong>Chloe Zhang</strong></td><td>CS-2026-003</td><td>3180s (53.0m)</td><td>96%</td><td><span class="badge badge-present">Present</span></td><td><span class="badge badge-verified">Verified</span></td></tr>
+                  <tr><td><strong>Isabella Rossi</strong></td><td>CS-2026-009</td><td>2680s (44.6m)</td><td>88%</td><td><span class="badge badge-late">Late (Arrived 7m in)</span></td><td><span class="badge badge-verified">Verified</span></td></tr>
+                  <tr><td><strong>Participant #109 (Anonymous)</strong></td><td><em>Unassigned</em></td><td>2680s (44.6m)</td><td>84%</td><td><span class="badge badge-pending">Pending Review</span></td><td><button class="btn btn-secondary btn-sm" onclick="alert('Mapped to registered student successfully!')">Link to Student</button></td></tr>
+                  <tr><td><strong>Jack Miller</strong></td><td>CS-2026-010</td><td>0s</td><td>0%</td><td><span class="badge badge-absent">Absent</span></td><td><span class="badge badge-verified">Verified</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: ENGAGEMENT -->
+        <div id="tab-engagement" class="tab-content">
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">Multimodal Interval Signal Breakdown (15s Windows)</h3>
+              <span class="badge badge-ai">Visual Movement + Acoustic Speech</span>
+            </div>
+            <div style="height: 320px;">
+              <canvas id="detailEngChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: RECOMMENDATIONS -->
+        <div id="tab-recommendations" class="tab-content">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="card" style="border-left: 4px solid #e11d48;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <div style="display: flex; gap: 0.5rem;">
+                  <span class="badge badge-absent">HIGH PRIORITY</span>
+                  <span class="badge badge-ai">✨ Google Gemini AI</span>
+                </div>
+                <span class="badge badge-pending">OPEN</span>
+              </div>
+              <h3 style="font-size: 1.15rem; font-weight: 700;">Insert Active Comprehension Polls During Extended Derivations</h3>
+              <p style="font-size: 0.95rem; color: var(--gray-700); margin: 0.5rem 0;">
+                Pause the presentation and launch a 60-second multiple-choice poll or ask students to write down one key takeaway on a shared board.
+              </p>
+              <div style="background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                <small style="color: var(--gray-500); font-weight: 600; text-transform: uppercase;">Observable Multimodal Signal Rationale:</small>
+                <div style="font-size: 0.85rem; color: var(--gray-800); font-style: italic;">
+                  "Continuous teacher monologue (speech ratio > 70%) combined with a 38% decrease in student visual movement between minutes 15 and 30 indicated passive fatigue."
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #2563eb;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <div style="display: flex; gap: 0.5rem;">
+                  <span class="badge badge-late">MEDIUM PRIORITY</span>
+                  <span class="badge badge-rule">⚙️ Pedagogical Rule Engine</span>
+                </div>
+                <span class="badge badge-present">APPLIED</span>
+              </div>
+              <h3 style="font-size: 1.15rem; font-weight: 700;">Scheduled 2-Minute Physical & Mental Reset</h3>
+              <p style="font-size: 0.95rem; color: var(--gray-700); margin: 0.5rem 0;">
+                Offer a 120-second standing break or allow students to discuss the architecture diagram in pairs before resuming theoretical proofs.
+              </p>
+              <div style="background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                <small style="color: var(--gray-500); font-weight: 600; text-transform: uppercase;">Observable Multimodal Signal Rationale:</small>
+                <div style="font-size: 0.85rem; color: var(--gray-800); font-style: italic;">
+                  "A steady downward drift in participant movement metrics was recorded across five consecutive intervals with zero student question interruptions."
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 7: REPORTS -->
+        <div id="tab-reports" class="tab-content">
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">Official Institutional Attendance & Engagement Certificate</h3>
+              <button class="btn btn-primary btn-sm" onclick="window.print()">Print Official Report / Save PDF</button>
+            </div>
+            <div class="print-header" style="text-align: center; margin-bottom: 1.5rem;">
+              <h2>DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING</h2>
+              <p>Official Multimodal Attendance Verification Report &bull; Semester I, 2026</p>
+            </div>
+            <div class="grid-cols-4" style="margin-bottom: 1.5rem;">
+              <div class="card kpi-card"><div><div class="kpi-title">Attendance Rate</div><div class="kpi-value">90.9%</div></div></div>
+              <div class="card kpi-card"><div><div class="kpi-title">Average Engagement</div><div class="kpi-value">81.4 / 100</div></div></div>
+              <div class="card kpi-card"><div><div class="kpi-title">Verified Attendees</div><div class="kpi-value">19 Students</div></div></div>
+              <div class="card kpi-card"><div><div class="kpi-title">Instructor Signoff</div><div class="kpi-value">Certified</div></div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+      const title = el.querySelector('span').innerText;
+      document.getElementById('topbar-title').innerText = title;
+    }
+
+    // Initialize Charts on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Dash Attendance Chart
+      new Chart(document.getElementById('dashAttChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Mon (L11)', 'Tue (L12)', 'Wed (L13)', 'Thu (L14)', 'Fri (Lab 08)'],
+          datasets: [{
+            label: 'Present Students',
+            data: [18, 19, 17, 19, 18],
+            backgroundColor: 'rgba(37, 99, 235, 0.8)',
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // Dash Engagement Chart
+      new Chart(document.getElementById('dashEngChart'), {
+        type: 'line',
+        data: {
+          labels: ['0m', '10m', '20m', '30m', '40m', '50m'],
+          datasets: [{
+            label: 'Engagement Score',
+            data: [75, 82, 88, 70, 78, 85],
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // Detail Timeline Chart
+      new Chart(document.getElementById('detailEngChart'), {
+        type: 'line',
+        data: {
+          labels: ['0m', '5m', '10m', '15m', '20m', '25m', '30m', '35m', '40m', '45m', '50m'],
+          datasets: [
+            {
+              label: 'Composite Engagement (0-100)',
+              data: [70, 74, 85, 88, 82, 65, 68, 79, 84, 88, 86],
+              borderColor: '#2563eb',
+              borderWidth: 3,
+              tension: 0.3
+            },
+            {
+              label: 'Visual Movement Proxy (Observable Shift)',
+              data: [60, 65, 80, 82, 75, 40, 42, 68, 75, 80, 78],
+              borderColor: '#4f46e5',
+              borderDash: [5, 5],
+              tension: 0.3
+            },
+            {
+              label: 'Speech Activity Ratio (%)',
+              data: [40, 45, 65, 70, 60, 75, 78, 55, 62, 68, 65],
+              borderColor: '#059669',
+              tension: 0.3
+            }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // Run Simulated Video Canvas
+      const canvas = document.getElementById('preview-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 640;
+      canvas.height = 360;
+      let frame = 0;
+
+      function renderCanvas() {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const boxes = [
+          { id: 101, name: 'Alice (101)', x: 70, y: 90 },
+          { id: 102, name: 'Benjamin (102)', x: 210, y: 80 },
+          { id: 103, name: 'Chloe (103)', x: 350, y: 95 },
+          { id: 104, name: 'David (104)', x: 490, y: 85 }
+        ];
+
+        boxes.forEach((b, i) => {
+          const dx = Math.sin(frame * 0.05 + i) * 5;
+          const dy = Math.cos(frame * 0.04 + i) * 3;
+
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(b.x + dx, b.y + dy, 90, 100);
+
+          ctx.fillStyle = 'rgba(59, 130, 246, 0.9)';
+          ctx.fillRect(b.x + dx, b.y + dy - 24, 90, 22);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '11px sans-serif';
+          ctx.fillText(b.name, b.x + dx + 6, b.y + dy - 8);
+        });
+
+        frame++;
+        requestAnimationFrame(renderCanvas);
+      }
+      renderCanvas();
+    });
+  </script>
+</body>
+</html>
