@@ -1,15 +1,77 @@
-/* Print-only stylesheet for the attendance report */
-@media print {
-  @page { size: A4; margin: 14mm; }
-  body { background: #fff !important; color: #111827 !important; font-size: 10pt; }
-  .sidebar, .topbar, .btn, .system-status-indicator { display: none !important; }
-  .app-wrapper, .main-wrapper, .page-container { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
-  .tab-content { display: none !important; }
-  #tab-reports { display: block !important; }
-  .card { box-shadow: none !important; border: 1px solid #d1d5db !important; break-inside: avoid; margin-bottom: 12px; }
-  .grid-cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
-  .print-header { display: block !important; }
-  .data-table { font-size: 9pt; }
-  .data-table th, .data-table td { padding: 6px; }
-}
+/* ==========================================================================
+   Print Stylesheet for Official Attendance & Engagement Reports
+   ========================================================================== */
 
+@media print {
+  /* Hide non-printable UI chrome */
+  .sidebar,
+  .topbar,
+  .btn,
+  .modal-overlay,
+  #toast-container,
+  .action-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-wrapper {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .page-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+    padding: 1rem !important;
+  }
+
+  .data-table {
+    border: 1px solid #000000 !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #dddddd !important;
+    padding: 6px 8px !important;
+    font-size: 9pt !important;
+  }
+
+  .print-header {
+    display: block !important;
+    text-align: center;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .print-header h1 {
+    font-size: 16pt;
+    margin-bottom: 4px;
+  }
+
+  .print-header p {
+    font-size: 10pt;
+    color: #444444;
+  }
+
+  .badge {
+    border: 1px solid #666666 !important;
+    background: transparent !important;
+    color: #000000 !important;
+  }
+}
