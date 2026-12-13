@@ -1,0 +1,15 @@
+/* Print-only stylesheet for the attendance report */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; color: #111827 !important; font-size: 10pt; }
+  .sidebar, .topbar, .btn, .system-status-indicator { display: none !important; }
+  .app-wrapper, .main-wrapper, .page-container { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .tab-content { display: none !important; }
+  #tab-reports { display: block !important; }
+  .card { box-shadow: none !important; border: 1px solid #d1d5db !important; break-inside: avoid; margin-bottom: 12px; }
+  .grid-cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .print-header { display: block !important; }
+  .data-table { font-size: 9pt; }
+  .data-table th, .data-table td { padding: 6px; }
+}
+
